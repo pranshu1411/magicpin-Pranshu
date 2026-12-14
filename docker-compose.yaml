@@ -1,0 +1,37 @@
+services:
+  vera:
+    build: .
+    depends_on:
+      postgres:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:8080:8080"
+    environment:
+      VERA_TEAM_NAME: "${VERA_TEAM_NAME:-}"
+      VERA_TEAM_MEMBERS: "${VERA_TEAM_MEMBERS:-}"
+      VERA_CONTACT_EMAIL: "${VERA_CONTACT_EMAIL:-}"
+      VERA_SUBMITTED_AT: "${VERA_SUBMITTED_AT:-}"
+      OPENAI_API_KEY: "${OPENAI_API_KEY:-}"
+      XAI_API_KEY: "${XAI_API_KEY:-}"
+      GROQ_API_KEY: "${GROQ_API_KEY:-}"
+      VERA_LLM_PROVIDER: "${VERA_LLM_PROVIDER:-}"
+      VERA_LLM_MODEL: "${VERA_LLM_MODEL:-}"
+      DATABASE_URL: "postgresql://vera:${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}@postgres:5432/vera"
+      VERA_STATE_NAMESPACE: "${VERA_STATE_NAMESPACE:-challenge}"
+
+  postgres:
+    image: postgres:17
+    environment:
+      POSTGRES_DB: vera
+      POSTGRES_USER: vera
+      POSTGRES_PASSWORD: "${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}"
+    volumes:
+      - vera_postgres:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "vera", "-d", "vera"]
+      interval: 3s
+      timeout: 3s
+      retries: 15
+
+volumes:
+  vera_postgres:
