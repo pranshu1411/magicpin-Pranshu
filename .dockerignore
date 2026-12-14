@@ -1,0 +1,6 @@
+*
+!Dockerfile
+!requirements.txt
+!bot.py
+!vera/
+!vera/*.py

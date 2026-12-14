@@ -1,0 +1,20 @@
+# Local secrets and deployment metadata
+.env
+.env.*
+!.env.example
+.vercel/
+
+# Local Python dependencies and installer scratch files
+.venv/
+.venv-native/
+.deps/
+pip-*/
+
+# Generated data and test output
+.generated/
+__pycache__/
+.pytest_cache/
+*.pyc
+.coverage
+.coverage.*
+htmlcov/

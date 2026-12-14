@@ -1,0 +1,8 @@
+.env
+.env.*
+.deps/
+.venv/
+.venv-native/
+.generated/
+pip-*/
+__pycache__/
